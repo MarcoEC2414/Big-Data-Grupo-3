@@ -76,46 +76,65 @@ function Detalle() {
 
   return (
     <Shell title={alumno.nombre} subtitle={`${alumno.curso} · Sección ${alumno.seccion} · DNI ${alumno.dni}`}>
-      <Link to="/alumnos" className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-purple-400 hover:text-purple-300">
+      <Link 
+        to="/alumnos" 
+        className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-purple-600 hover:text-purple-700 dark:text-purple-400 dark:hover:text-purple-300"
+      >
         <ArrowLeft className="h-4 w-4" /> Volver a alumnos
       </Link>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card interactive>
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Promedio general</p>
-          <p className="mt-1 text-3xl font-bold tracking-tight text-white">{alumno.promedio}</p>
+        <Card interactive className="border-border bg-card">
+          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Promedio general</p>
+          <p className="mt-1 text-3xl font-extrabold tracking-tight text-foreground">{alumno.promedio}</p>
         </Card>
-        <Card interactive>
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Asistencia</p>
-          <p className={`mt-1 text-3xl font-bold tracking-tight ${apto ? "text-emerald-400" : "text-rose-400"}`}>{alumno.asistencia}%</p>
+        <Card interactive className="border-border bg-card">
+          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Asistencia</p>
+          <p className={`mt-1 text-3xl font-extrabold tracking-tight ${apto ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
+            {alumno.asistencia}%
+          </p>
         </Card>
-        <Card interactive>
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Aptitud de examen</p>
+        <Card interactive className="border-border bg-card">
+          <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Aptitud de examen</p>
           <div className="mt-2">
             <Badge apto={apto} />
           </div>
-          <p className="mt-2 text-xs text-slate-500">Regla: se requiere 80% de asistencia minima.</p>
+          <p className="mt-2 text-xs text-muted-foreground">Regla: se requiere 80% de asistencia mínima.</p>
         </Card>
       </div>
 
       <FadeIn delay={0.1} className="mt-6 grid gap-6 lg:grid-cols-2">
-        <Card interactive>
-          <h2 className="text-sm font-semibold tracking-tight text-white">Promedio por curso</h2>
+        <Card interactive className="border-border bg-card">
+          <h2 className="text-sm font-bold tracking-tight text-foreground">Promedio por curso</h2>
           <div className="mt-4 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={porCursoNotas}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.06)" />
-                <XAxis dataKey="curso" tick={{ fontSize: 11, fill: "#94a3b8" }} />
-                <YAxis domain={[0, 20]} tick={{ fontSize: 11, fill: "#94a3b8" }} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" className="text-border" />
+                <XAxis 
+                  dataKey="curso" 
+                  tick={{ fontSize: 11 }} 
+                  stroke="currentColor" 
+                  className="text-muted-foreground" 
+                  tickLine={false} 
+                  axisLine={false} 
+                />
+                <YAxis 
+                  domain={[0, 20]} 
+                  tick={{ fontSize: 11 }} 
+                  stroke="currentColor" 
+                  className="text-muted-foreground" 
+                  tickLine={false} 
+                  axisLine={false} 
+                />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#181b26",
-                    border: "1px solid rgba(51,65,85,0.6)",
+                    backgroundColor: "hsl(var(--card))",
+                    borderColor: "hsl(var(--border))",
                     borderRadius: "12px",
-                    color: "#fff",
+                    color: "hsl(var(--foreground))",
                   }}
-                  itemStyle={{ color: "#fff" }}
-                  labelStyle={{ color: "#fff" }}
+                  itemStyle={{ color: "hsl(var(--foreground))" }}
+                  labelStyle={{ color: "hsl(var(--foreground))", marginBottom: 4, fontWeight: 600 }}
                 />
                 <Bar dataKey="promedio" fill="#a855f7" radius={[6, 6, 0, 0]} />
               </BarChart>
@@ -123,23 +142,37 @@ function Detalle() {
           </div>
         </Card>
 
-        <Card interactive>
-          <h2 className="text-sm font-semibold tracking-tight text-white">Asistencia por semana (%)</h2>
+        <Card interactive className="border-border bg-card">
+          <h2 className="text-sm font-bold tracking-tight text-foreground">Asistencia por semana (%)</h2>
           <div className="mt-4 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={alumno.historialAsistencia || []}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.06)" />
-                <XAxis dataKey="semana" tick={{ fontSize: 11, fill: "#94a3b8" }} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: "#94a3b8" }} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" className="text-border" />
+                <XAxis 
+                  dataKey="semana" 
+                  tick={{ fontSize: 11 }} 
+                  stroke="currentColor" 
+                  className="text-muted-foreground" 
+                  tickLine={false} 
+                  axisLine={false} 
+                />
+                <YAxis 
+                  domain={[0, 100]} 
+                  tick={{ fontSize: 11 }} 
+                  stroke="currentColor" 
+                  className="text-muted-foreground" 
+                  tickLine={false} 
+                  axisLine={false} 
+                />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#181b26",
-                    border: "1px solid rgba(51,65,85,0.6)",
+                    backgroundColor: "hsl(var(--card))",
+                    borderColor: "hsl(var(--border))",
                     borderRadius: "12px",
-                    color: "#fff",
+                    color: "hsl(var(--foreground))",
                   }}
-                  itemStyle={{ color: "#fff" }}
-                  labelStyle={{ color: "#fff" }}
+                  itemStyle={{ color: "hsl(var(--foreground))" }}
+                  labelStyle={{ color: "hsl(var(--foreground))", marginBottom: 4, fontWeight: 600 }}
                 />
                 <Bar dataKey="porcentaje" fill="#06b6d4" radius={[6, 6, 0, 0]} />
               </BarChart>
@@ -147,23 +180,37 @@ function Detalle() {
           </div>
         </Card>
 
-        <Card interactive className="lg:col-span-2">
-          <h2 className="text-sm font-semibold tracking-tight text-white">Evolución de notas por unidad</h2>
+        <Card interactive className="border-border bg-card lg:col-span-2">
+          <h2 className="text-sm font-bold tracking-tight text-foreground">Evolución de notas por unidad</h2>
           <div className="mt-4 h-56">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={evolucion}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.06)" />
-                <XAxis dataKey="unidad" tick={{ fontSize: 11, fill: "#94a3b8" }} />
-                <YAxis domain={[0, 20]} tick={{ fontSize: 11, fill: "#94a3b8" }} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" className="text-border" />
+                <XAxis 
+                  dataKey="unidad" 
+                  tick={{ fontSize: 11 }} 
+                  stroke="currentColor" 
+                  className="text-muted-foreground" 
+                  tickLine={false} 
+                  axisLine={false} 
+                />
+                <YAxis 
+                  domain={[0, 20]} 
+                  tick={{ fontSize: 11 }} 
+                  stroke="currentColor" 
+                  className="text-muted-foreground" 
+                  tickLine={false} 
+                  axisLine={false} 
+                />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#181b26",
-                    border: "1px solid rgba(51,65,85,0.6)",
+                    backgroundColor: "hsl(var(--card))",
+                    borderColor: "hsl(var(--border))",
                     borderRadius: "12px",
-                    color: "#fff",
+                    color: "hsl(var(--foreground))",
                   }}
-                  itemStyle={{ color: "#fff" }}
-                  labelStyle={{ color: "#fff" }}
+                  itemStyle={{ color: "hsl(var(--foreground))" }}
+                  labelStyle={{ color: "hsl(var(--foreground))", marginBottom: 4, fontWeight: 600 }}
                 />
                 <Line type="monotone" dataKey="nota" stroke="#a855f7" strokeWidth={3} dot={{ r: 4, fill: "#a855f7" }} />
               </LineChart>
@@ -171,22 +218,24 @@ function Detalle() {
           </div>
         </Card>
 
-        <Card className="lg:col-span-2 overflow-x-auto">
-          <h2 className="text-sm font-semibold tracking-tight text-white">Notas registradas</h2>
+        <Card className="border-border bg-card lg:col-span-2 overflow-x-auto">
+          <h2 className="text-sm font-bold tracking-tight text-foreground">Notas registradas</h2>
           <table className="mt-4 w-full min-w-[520px] text-left">
-            <thead className="text-xs font-bold uppercase text-slate-400">
-              <tr>
-                <th className="py-2">Curso</th>
-                <th className="py-2">Unidad</th>
-                <th className="py-2">Nota</th>
+            <thead>
+              <tr className="border-b border-border bg-muted/20 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <th className="py-3 px-3">Curso</th>
+                <th className="py-3 px-3">Unidad</th>
+                <th className="py-3 px-3">Nota</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/6">
+            <tbody className="divide-y divide-border text-xs">
               {(alumno.notas || []).map((n, i) => (
-                <tr key={i}>
-                  <td className="py-2.5 text-sm text-slate-400">{n.curso}</td>
-                  <td className="py-2.5 text-sm text-slate-400">{n.unidad}</td>
-                  <td className={`py-2.5 text-sm font-bold ${n.nota >= 13 ? "text-emerald-400" : "text-rose-400"}`}>{n.nota}</td>
+                <tr key={i} className="hover:bg-muted/30 transition-colors">
+                  <td className="py-3 px-3 font-medium text-foreground">{n.curso}</td>
+                  <td className="py-3 px-3 text-muted-foreground">{n.unidad}</td>
+                  <td className={`py-3 px-3 font-bold ${n.nota >= 13 ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
+                    {n.nota}
+                  </td>
                 </tr>
               ))}
             </tbody>
