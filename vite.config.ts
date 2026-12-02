@@ -6,6 +6,6 @@ export default defineConfig({
   },
   nitro: false,
   vite: {
-    base: "/Big-Data-Grupo-3/",
+    base: "/",
   },
 });
